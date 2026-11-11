@@ -5,6 +5,7 @@ All notable changes to ALICE-Risk will be documented in this file.
 ## [Unreleased]
 
 ### Changed
+- Cargo.lock: alice-db を main に取り直し、alice-db が前に rev で引いていた alice-serial も ALICE-Serial の main branch から (同じ commit 16b34eb) になった
 - 依存: `alice-ledger` (path) と `alice-sign` (rev 指定) を ALICE の各 repo の main (git、branch) から取る (`alice-ledger` 0.3.0、`alice-sign` 0.1.0) `Cargo.lock` を追跡し、試験・clippy・doc は `--locked` で走らせる CI は隣の repo の checkout と中身の無い stub crate (ALICE-DB の stub を含む) をやめて実物の依存で build し、lock の alice-* がすべて git から来て `alice-det-math` が 1 つ以下であることと、通った試験が 180 件以上で失敗が 0 件であることを確かめる `scripts/preflight.sh` は生成し直した 公開 API は変わらない
 
 - `alice-sign` の git rev を 8a1b00d に上げた (HMAC-SHA256 の追加のみ、使っている API と byte 列は同じ)
