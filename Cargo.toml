@@ -19,7 +19,7 @@ std = []
 
 [dependencies]
 alice-ledger = { version = "0.3.0", git = "https://github.com/ext-sakamoro/ALICE-Ledger", branch = "main" }
-alice-sign = { version = "0.1.0", git = "https://github.com/ext-sakamoro/ALICE-Sign", branch = "main" }
+alice-sign = { version = "0.2", git = "https://github.com/ext-sakamoro/ALICE-Sign", branch = "main" }
 
 [dev-dependencies]
 proptest = "1.4"
