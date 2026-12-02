@@ -157,8 +157,10 @@ impl SignedRiskEvent {
         if self.hash != self.event.hash() {
             return false;
         }
+        // strict: a small-order `R` or a non-canonical `S` is refused even when the lax
+        // cofactorless equation holds
         self.signer
-            .verify(&self.event.canonical_bytes(), &self.signature)
+            .verify_strict(&self.event.canonical_bytes(), &self.signature)
     }
 }
 
@@ -280,8 +282,45 @@ impl SignedRiskLog {
 mod tests {
     use super::*;
 
+    #[test]
+    fn a_small_order_r_signature_is_refused() {
+        // R = the identity point, S = k*a mod l with k = SHA-512(R || A || M) (RFC 8032 section 6,
+        // computed outside this crate): the lax equation [S]B = R + [k]A holds for this event,
+        // only the strict check refuses it
+        let mut log = SignedRiskLog::new();
+        let k = kp(1);
+        log.append(
+            &k,
+            RiskEventKind::LimitBreach,
+            1000,
+            "desk-A",
+            "AAPL",
+            100,
+            "limit hit",
+        );
+        let mut e = log.entries()[0].clone();
+        e.signature = Signature(hex64(
+            "0100000000000000000000000000000000000000000000000000000000000000\
+             73045b9789a5f119a3619903ff2e9f8568338ba11f6d5664976cbf49bb64ee0a",
+        ));
+        assert!(
+            k.public().verify(&e.event.canonical_bytes(), &e.signature),
+            "the lax check accepts the forged signature (the oracle's premise)"
+        );
+        assert!(!e.verify());
+    }
+
+    fn hex64(s: &str) -> [u8; 64] {
+        let s: String = s.split_whitespace().collect();
+        let mut out = [0u8; 64];
+        for (i, b) in out.iter_mut().enumerate() {
+            *b = u8::from_str_radix(&s[2 * i..2 * i + 2], 16).expect("hex");
+        }
+        out
+    }
+
     fn kp(seed: u8) -> KeyPair {
-        KeyPair::from_seed([seed; 32])
+        KeyPair::from_seed(&[seed; 32])
     }
 
     #[test]

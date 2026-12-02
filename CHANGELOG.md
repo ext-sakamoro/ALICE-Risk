@@ -4,6 +4,10 @@ All notable changes to ALICE-Risk will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- 版を 0.3.0 にする (破壊的変更): alice-sign を 0.3、alice-ledger を 0.4 に上げる 公開の `SignedRiskEvent` が `PublicKey` / `Signature` を持ち、その版が変わるため 利用側は alice-risk "0.3" と alice-sign "0.3" を揃える lock は alice-identity 5.0.0 / alice-sync 0.10.0 / sha2 0.11.3 (0.11.2 は取り下げ済み)、他の git 依存は動かさない
+- `SignedRiskEvent::verify` は署名を strict に確かめる: 小さい位数の `R` や非正規の `S` を、緩い等式が成り立つ時も拒む 試験 `a_small_order_r_signature_is_refused` (R = 単位元、S = k·a の署名を外で計算、緩い検証は受け strict は拒む、検証を緩い方に戻すと red)
+
 ### Security
 - 依存: alice-ledger を main (alice-sync 0.9 / alice-sign 0.2) に、alice-sign を 0.2 に上げた (ed25519-dalek 3 / curve25519-dalek 5.1.0) RUSTSEC-2026-0620 (curve25519-dalek 4.x の AVX-512 backend の scalar 乗算) の版を lock から外す 鍵・署名の byte 列は同じ (alice-sign の golden で固定) alice-crypto 0.7.1・alice-identity も合わせて動いた、alice-db・alice-zip・alice-det-math は元の rev のまま
 

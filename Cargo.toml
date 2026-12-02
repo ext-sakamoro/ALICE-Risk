@@ -1,6 +1,6 @@
 [package]
 name = "alice-risk"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 authors = ["Moroya Sakamoto <sakamoro@alicelaw.net>"]
 description = "Pre-trade risk checks, margin calculation, and circuit breakers"
@@ -18,8 +18,8 @@ default = ["std"]
 std = []
 
 [dependencies]
-alice-ledger = { version = "0.3.0", git = "https://github.com/ext-sakamoro/ALICE-Ledger", branch = "main" }
-alice-sign = { version = "0.2", git = "https://github.com/ext-sakamoro/ALICE-Sign", branch = "main" }
+alice-ledger = { version = "0.4", git = "https://github.com/ext-sakamoro/ALICE-Ledger", branch = "main" }
+alice-sign = { version = "0.3", git = "https://github.com/ext-sakamoro/ALICE-Sign", branch = "main" }
 
 [dev-dependencies]
 proptest = "1.4"
