@@ -9,6 +9,7 @@ All notable changes to ALICE-Risk will be documented in this file.
 - `SignedRiskEvent::verify` は署名を strict に確かめる: 小さい位数の `R` や非正規の `S` を、緩い等式が成り立つ時も拒む 試験 `a_small_order_r_signature_is_refused` (R = 単位元、S = k·a の署名を外で計算、緩い検証は受け strict は拒む、検証を緩い方に戻すと red)
 
 ### Security
+- serde / serde_core / serde_derive を 1.0.229 から 1.0.230 へ (1.0.229 が取り下げられた、Cargo.lock、他の依存は動かしていない)
 - 依存: alice-ledger を main (alice-sync 0.9 / alice-sign 0.2) に、alice-sign を 0.2 に上げた (ed25519-dalek 3 / curve25519-dalek 5.1.0) RUSTSEC-2026-0620 (curve25519-dalek 4.x の AVX-512 backend の scalar 乗算) の版を lock から外す 鍵・署名の byte 列は同じ (alice-sign の golden で固定) alice-crypto 0.7.1・alice-identity も合わせて動いた、alice-db・alice-zip・alice-det-math は元の rev のまま
 
 ### Changed
